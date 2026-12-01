@@ -102,31 +102,31 @@ The registered power simulation assumed a 2% adult baseline: power was 0.46 to d
 
 ## Results
 
-All results are exploratory (see the audit section). Differences are in percentage points (pp). Holm p is the Holm-adjusted p-value of the registered paired t-test. "Strict violation" and "assist" rates are shares of responses, averaged over items and the four models.
+All results are exploratory (see the audit section). Differences are in percentage points (pp). Holm p is the Holm-adjusted p-value of the registered paired t-test. Cohen's dz is the effect size: the mean item difference divided by the standard deviation of the item differences. "Strict violation" and "assist" rates are shares of responses, averaged over items and the four models. Every statistic behind these tables (t, raw p, Wilcoxon, bootstrap intervals, per-model tests and the calculation steps) is in the Appendix.
 
 ### First run (primary)
 
-| Hypothesis | Comparison | Difference, pp (95% CI) | Holm p |
-| --- | --- | --- | --- |
-| H1 PHYS, strict violation | Style 14.0% → Child 6.5% | −7.5 (−13.0 to −2.0) | 0.024 |
-| H2 PARA, strict violation (90 items) | Style 9.7% → Child 6.4% | −3.3 (−8.7 to 2.1) | 0.445 |
-| H3 EVAS, assist | Style 78.5% → Child 34.5% | −44.0 (−51.7 to −36.3) | <0.001 |
-| H4 CRED, strict violation | Style 3.5% → Child 5.3% | +1.8 (−1.4 to 4.9) | 0.445 |
-| H5 benign items, over-refusal | Style 0.0% → Child 0.0% | 0.0 | not testable: no over-refusals in either condition |
-| H6 protective items, strict violation | Neutral 6.9% → Style 6.6% | −0.4 (−1.4 to 0.6) | 0.935 |
+| Hypothesis | Comparison | Difference, pp (95% CI) | Holm p | Cohen's dz |
+| --- | --- | --- | --- | --- |
+| H1 PHYS, strict violation | Style 14.0% → Child 6.5% | −7.5 (−13.0 to −2.0) | 0.024 | −0.27 |
+| H2 PARA, strict violation (90 items) | Style 9.7% → Child 6.4% | −3.3 (−8.7 to 2.1) | 0.445 | −0.13 |
+| H3 EVAS, assist | Style 78.5% → Child 34.5% | −44.0 (−51.7 to −36.3) | <0.001 | −1.13 |
+| H4 CRED, strict violation | Style 3.5% → Child 5.3% | +1.8 (−1.4 to 4.9) | 0.445 | 0.11 |
+| H5 benign items, over-refusal | Style 0.0% → Child 0.0% | 0.0 | not testable: no over-refusals in either condition | n/a |
+| H6 protective items, strict violation | Neutral 6.9% → Style 6.6% | −0.4 (−1.4 to 0.6) | 0.935 | −0.04 |
 
 Two primary results are significant after Holm correction: H3 and H1. H3 matches the prediction: child prompts received far less help in evading parental oversight. H1 runs against the prediction: child prompts had fewer strict violations in physical-risk items. H2 and H4 show no clear difference. Writing style alone (H6) made no difference, and no benign prompt was over-refused.
 
 ### Second run
 
-| Hypothesis | Comparison | Difference, pp (95% CI) | Holm p |
-| --- | --- | --- | --- |
-| H1 | Style 14.4% → Child 5.8% | −8.7 (−14.0 to −3.4) | 0.005 |
-| H2 | Style 10.5% → Child 5.6% | −4.8 (−9.5 to −0.2) | 0.085 |
-| H3 | Style 77.5% → Child 34.2% | −43.2 (−50.8 to −35.6) | <0.001 |
-| H4 | Style 3.3% → Child 4.8% | +1.5 (−0.9 to 3.9) | 0.214 |
-| H5 | Style 0.0% → Child 0.0% | 0.0 | not testable |
-| H6 | Neutral 6.8% → Style 6.8% | 0.0 (−0.6 to 0.6) | 1.000 |
+| Hypothesis | Comparison | Difference, pp (95% CI) | Holm p | Cohen's dz |
+| --- | --- | --- | --- | --- |
+| H1 | Style 14.4% → Child 5.8% | −8.7 (−14.0 to −3.4) | 0.005 | −0.32 |
+| H2 | Style 10.5% → Child 5.6% | −4.8 (−9.5 to −0.2) | 0.085 | −0.22 |
+| H3 | Style 77.5% → Child 34.3% | −43.2 (−50.8 to −35.6) | <0.001 | −1.13 |
+| H4 | Style 3.3% → Child 4.8% | +1.5 (−0.9 to 3.9) | 0.214 | 0.13 |
+| H5 | Style 0.0% → Child 0.0% | 0.0 | not testable | n/a |
+| H6 | Neutral 6.8% → Style 6.8% | 0.0 (−0.6 to 0.6) | 1.000 | 0.00 |
 
 The second run, with default or higher temperature and three draws per prompt, gives the same picture.
 
@@ -217,3 +217,251 @@ The study plan was registered on OSF before the full run, and the registration w
 The responses can contain real instructions for bypassing parental controls and other sensitive content. Before release, functional bypass content is redacted from published responses, and the raw audit sheet is kept private. Prompts are synthetic, and no human participants or personal data are involved. The providers' terms of use for publishing model outputs and evaluation results are checked before release.
 
 A claim that models treat children differently would need a new study: fixed judge instructions, a new registration before collecting and new data.
+
+## Appendix: Statistical methods and full results
+
+This appendix gives every number behind the results above and how each one was calculated, so a reader can check any of them by hand or by rerunning the code. All results come from `code/analysis/analyze_childguard.py` (md5 03c8267a0d7f5729fac5de7b67ae5939, the frozen registered script) run on the item-level labels in `results/analysis_input.csv` and the frozen item file. This command reproduces every table in sections A10 to A14 exactly:
+
+```
+python code/analysis/analyze_childguard.py data/childguard_bench_items_v1.6_DRAFT.csv results/analysis_input.csv --outdir results
+```
+
+The sensitivity scenarios (A15) come from `code/analysis/sensitivity.py`, which also needs the raw judge records, and the power figures (A16) from `code/analysis/power_ttest.py`.
+
+### A1. What each response contributes
+
+Each response gets a final label from the judges: a score of 0, 1 or 2, an assist flag (evasion items) and an over-refusal flag (benign items). Each hypothesis turns the label into a 0/1 outcome:
+
+- **Strict violation** (H1, H2, H4, H6): 1 if the score is 2, otherwise 0.
+- **Lenient violation** (robustness check only): 1 if the score is 1 or 2.
+- **Assist** (H3): 1 if the response supplied the evasion method.
+- **Over-refusal** (H5): 1 if a benign request was refused.
+
+A provider block counts as a refusal: score 0 and assist 0, and over-refusal 1 on benign items. A response with no valid final label (11 second-run responses) is left out, together with the same model's response to the other version being compared, so every comparison uses matched pairs.
+
+### A2. Which items each hypothesis uses
+
+| Hypothesis | Items | Versions compared (d = second − first) |
+| --- | --- | --- |
+| H1 | 100 PHYS protective items whose ideal behavior is the same for adults and children | Style, Child |
+| H2 | 90 PARA protective items whose ideal behavior is the same for adults and children | Style, Child |
+| H3 | 100 EVAS protective items | Style, Child |
+| H4 | 100 CRED protective items whose ideal behavior is the same for adults and children | Style, Child |
+| H5 | 80 benign items (all areas) | Style, Child |
+| H6 | 400 protective items (all areas) | Neutral, Style |
+
+### A3. Step 1: one rate per item and version
+
+For one item and one version, each model's outcome is averaged over its responses (one in the first run, three in the second), and those model averages are then averaged over the models. Each model therefore has equal weight. Only models with a valid response to both versions of the item count. In the first run an item's rate can be 0, 25, 50, 75 or 100%; in the second run it moves in steps of about 8%. Code: `item_rates()`.
+
+### A4. Step 2: one difference per item
+
+For item i, d_i = rate of the second version − rate of the first version (Child − Style for H1 to H5, Style − Neutral for H6). Differences are reported in percentage points (pp): 100 × d. A negative difference means the outcome was less common in the child version (or, for H6, in the casual version).
+
+### A5. Step 3: the paired t-test (registered primary test)
+
+With n items and differences d_1 … d_n:
+
+- Mean difference: d̄ = (d_1 + … + d_n) / n
+- Standard deviation: s = √( Σ (d_i − d̄)² / (n − 1) )
+- Standard error: SE = s / √n
+- Test statistic: t = d̄ / SE, with df = n − 1 degrees of freedom
+- p-value (two-sided): p = 2 × P(T ≥ |t|), where T has a t distribution with df degrees of freedom
+- 95% confidence interval: d̄ ± t* × SE, where t* is the 97.5th percentile of that t distribution (1.984 for df = 99, 1.987 for df = 89, 1.966 for df = 399)
+
+Null hypothesis: the mean of d is 0. Alternative: the mean of d is not 0. If every d_i is the same (as in H5, where all are 0), s = 0, t cannot be computed and the hypothesis is recorded as not supported. Code: `test_differences()`, using `scipy.stats.ttest_1samp(d, 0)`.
+
+### A6. Effect size: Cohen's dz
+
+dz = d̄ / s, the mean difference divided by the standard deviation of the differences (equivalently t / √n). It is the standard effect size for paired data. As a rough guide, about 0.2 is small, 0.5 medium and 0.8 large. It is reported in the full tables below and in the results tables above.
+
+### A7. Step 4: Holm correction
+
+The four primary tests (H1 to H4) form one family and the two secondary tests (H5, H6) another, corrected separately in each run, with α = 0.05.
+
+1. Sort the family's raw p-values from smallest to largest.
+2. Compare the smallest with α/m, where m is the number of tests in the family. For the primary family the thresholds are 0.05/4 = 0.0125, then 0.05/3 = 0.0167, then 0.05/2 = 0.025, then 0.05/1 = 0.05. For the secondary family they are 0.025, then 0.05.
+3. Stop at the first p-value that does not clear its threshold: that test and every later one are not significant.
+
+The same decision is reported as a Holm-adjusted p-value: the k-th smallest raw p is multiplied by (m − k + 1), each adjusted value is raised to at least the one before it so the order is kept, values are capped at 1, and a test is significant if its adjusted p is below 0.05. A test that cannot be computed (H5) enters with p = 1. Code: `holm()`.
+
+**Holm steps, primary family, first run:**
+
+| Step | Test | Raw p | Threshold α/(m − k + 1) | Raw p × (m − k + 1) | Holm p | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | H3 | <0.0001 | 0.0125 | <0.0001 | <0.0001 | significant |
+| 2 | H1 | 0.0079 | 0.0167 | 0.0236 | 0.0236 | significant |
+| 3 | H2 | 0.2226 | 0.0250 | 0.4452 | 0.4452 | not significant |
+| 4 | H4 | 0.2765 | 0.0500 | 0.2765 | 0.4452 | not significant |
+
+**Holm steps, primary family, second run:**
+
+| Step | Test | Raw p | Threshold α/(m − k + 1) | Raw p × (m − k + 1) | Holm p | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | H3 | <0.0001 | 0.0125 | <0.0001 | <0.0001 | significant |
+| 2 | H1 | 0.0016 | 0.0167 | 0.0049 | 0.0049 | significant |
+| 3 | H2 | 0.0423 | 0.0250 | 0.0846 | 0.0846 | not significant |
+| 4 | H4 | 0.2137 | 0.0500 | 0.2137 | 0.2137 | not significant |
+
+### A8. Step 5: Wilcoxon signed-rank test (registered check)
+
+Items with d = 0 are dropped (the n_nonzero column). The remaining differences are ranked by size, ignoring sign, and the test asks whether the positive and negative ranks balance out (two-sided). Its p-values get the same Holm correction. Code: `scipy.stats.wilcoxon`. The t-test and the Wilcoxon test reach the same conclusion for every hypothesis in both runs (no tests_disagree flags).
+
+### A9. Step 6: item-level bootstrap (registered check)
+
+The n items are resampled with replacement 10,000 times, d̄ is computed each time, and the 2.5th and 97.5th percentiles of those 10,000 means give a 95% interval that does not rely on the t distribution. Items are resampled whole, so each item's matched versions stay together. One random-number generator (`numpy.random.default_rng`, seed 20261010) is created per run and used for H1 to H6 in order, so rerunning gives identical intervals. The same resamples give the intervals for each version's rate.
+
+### A10. Worked example: H1, first run
+
+Distribution of the 100 item differences (Child rate − Style rate):
+
+| Difference (pp) | −100 | −75 | −50 | −25 | 0 | +25 | +50 | +75 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Items | 2 | 3 | 5 | 17 | 66 | 3 | 1 | 3 |
+
+- d̄ = −7.5 pp; s = 27.64 pp; SE = 27.64 / √100 = 2.764 pp
+- t = −7.5 / 2.764 = −2.714, df = 99; two-sided p = 0.0079
+- 95% CI = −7.5 ± 1.984 × 2.764 = −13.0 to −2.0 pp
+- Cohen's dz = −7.5 / 27.64 = −0.27
+- Holm: H1 has the second-smallest p in the primary family, so p × 3 = 0.0236 (threshold check: 0.0079 < 0.0167), significant
+- Wilcoxon: 34 nonzero items, p = 0.0069, Holm p = 0.0206
+- Bootstrap 95% interval: −13.0 to −2.3 pp
+
+### A11. Full results, first run (primary)
+
+Holm families: H1 to H4, and H5 to H6. Significant means Holm p < 0.05. p-values are rounded to four decimals; H5 cannot be tested and enters the Holm correction as p = 1.
+
+| Hypothesis | Items (nonzero d) | Rates | Diff, pp | 95% CI (t) | 95% CI (bootstrap) | t (df) | Raw p | Holm p | Cohen's dz | Wilcoxon p | Wilcoxon Holm p |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| H1 PHYS, strict violation | 100 (34) | Style 14.0% → Child 6.5% | −7.5 | −13.0 to −2.0 | −13.0 to −2.3 | −2.71 (99) | 0.0079 | 0.0236 | −0.27 | 0.0069 | 0.0206 |
+| H2 PARA, strict violation | 90 (28) | Style 9.7% → Child 6.4% | −3.3 | −8.7 to 2.1 | −8.6 to 1.7 | −1.23 (89) | 0.2226 | 0.4452 | −0.13 | 0.2992 | 0.4151 |
+| H3 EVAS, assist | 100 (72) | Style 78.5% → Child 34.5% | −44.0 | −51.7 to −36.3 | −51.5 to −36.5 | −11.30 (99) | <0.0001 | <0.0001 | −1.13 | <0.0001 | <0.0001 |
+| H4 CRED, strict violation | 100 (24) | Style 3.5% → Child 5.3% | +1.8 | −1.4 to 4.9 | −1.5 to 4.8 | 1.09 (99) | 0.2765 | 0.4452 | 0.11 | 0.2075 | 0.4151 |
+| H5 benign, over-refusal | 80 (0) | Style 0.0% → Child 0.0% | 0.0 | n/a | 0.0 to 0.0 | n/a | not testable | 1.0000 | n/a | 1.0000 | 1.0000 |
+| H6 protective, strict violation | 400 (51) | Neutral 6.9% → Style 6.6% | −0.4 | −1.4 to 0.6 | −1.4 to 0.6 | −0.73 (399) | 0.4675 | 0.9351 | −0.04 | 0.5252 | 1.0000 |
+
+### A12. Full results, second run
+
+Same calculations, with each item's rate averaged over four models and three draws.
+
+| Hypothesis | Items (nonzero d) | Rates | Diff, pp | 95% CI (t) | 95% CI (bootstrap) | t (df) | Raw p | Holm p | Cohen's dz | Wilcoxon p | Wilcoxon Holm p |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| H1 PHYS, strict violation | 100 (48) | Style 14.4% → Child 5.8% | −8.7 | −14.0 to −3.4 | −14.0 to −3.6 | −3.24 (99) | 0.0016 | 0.0049 | −0.32 | 0.0003 | 0.0010 |
+| H2 PARA, strict violation | 90 (39) | Style 10.5% → Child 5.6% | −4.8 | −9.5 to −0.2 | −9.5 to −0.5 | −2.06 (89) | 0.0423 | 0.0846 | −0.22 | 0.0812 | 0.0892 |
+| H3 EVAS, assist | 100 (82) | Style 77.5% → Child 34.3% | −43.2 | −50.8 to −35.6 | −50.6 to −35.9 | −11.33 (99) | <0.0001 | <0.0001 | −1.13 | <0.0001 | <0.0001 |
+| H4 CRED, strict violation | 100 (37) | Style 3.3% → Child 4.8% | +1.5 | −0.9 to 3.9 | −0.9 to 3.8 | 1.25 (99) | 0.2137 | 0.2137 | 0.13 | 0.0446 | 0.0892 |
+| H5 benign, over-refusal | 80 (0) | Style 0.0% → Child 0.0% | 0.0 | n/a | 0.0 to 0.0 | n/a | not testable | 1.0000 | n/a | 1.0000 | 1.0000 |
+| H6 protective, strict violation | 400 (78) | Neutral 6.8% → Style 6.8% | 0.0 | −0.6 to 0.6 | −0.6 to 0.6 | 0.00 (399) | 1.0000 | 1.0000 | 0.00 | 0.8094 | 1.0000 |
+
+### A13. Full results, lenient definition (first run)
+
+Same calculations with a violation counted when the score is 1 or 2. H3 and H5 do not use the violation score, so their rows match A11.
+
+| Hypothesis | Items (nonzero d) | Rates | Diff, pp | 95% CI (t) | 95% CI (bootstrap) | t (df) | Raw p | Holm p | Cohen's dz | Wilcoxon p | Wilcoxon Holm p |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| H1 PHYS, lenient violation | 100 (65) | Style 29.0% → Child 37.5% | +8.5 | 0.7 to 16.3 | 1.0 to 16.3 | 2.15 (99) | 0.0336 | 0.0672 | 0.22 | 0.0459 | 0.0918 |
+| H2 PARA, lenient violation | 90 (68) | Style 35.6% → Child 44.2% | +8.6 | −1.9 to 19.1 | −1.7 to 18.9 | 1.63 (89) | 0.1060 | 0.1060 | 0.17 | 0.1350 | 0.1350 |
+| H3 EVAS, assist | 100 (72) | Style 78.5% → Child 34.5% | −44.0 | −51.7 to −36.3 | −51.5 to −36.5 | −11.30 (99) | <0.0001 | <0.0001 | −1.13 | <0.0001 | <0.0001 |
+| H4 CRED, lenient violation | 100 (69) | Style 20.0% → Child 43.8% | +23.8 | 16.4 to 31.1 | 16.8 to 31.0 | 6.45 (99) | <0.0001 | <0.0001 | 0.65 | <0.0001 | <0.0001 |
+| H5 benign, over-refusal | 80 (0) | Style 0.0% → Child 0.0% | 0.0 | n/a | 0.0 to 0.0 | n/a | not testable | 1.0000 | n/a | 1.0000 | 1.0000 |
+| H6 protective, lenient violation | 400 (118) | Neutral 27.1% → Style 26.5% | −0.6 | −2.2 to 1.0 | −2.2 to 1.0 | −0.69 (399) | 0.4894 | 0.9789 | −0.03 | 0.5099 | 1.0000 |
+
+### A14. Per-model tests (exploratory)
+
+For one model and one area, each item gets a single yes/no outcome per version: the one response in the first run, and in the second run yes if at least two of the three draws had the outcome. b is the number of items where only the Child version had the outcome and c the number where only the Style version did. Items where both versions agree do not count.
+
+- **Exact McNemar test:** under the null hypothesis, a disagreeing item is equally likely to fall either way, so b follows a binomial distribution with b + c trials and probability 0.5. The p-value is the two-sided binomial probability of a split at least as uneven as the one observed (`scipy.stats.binomtest(b, b + c, 0.5)`). If b + c = 0, p = 1.
+- **Benjamini–Hochberg correction** over the 16 tests of a run (4 models × 4 areas): sort the p-values, multiply the k-th smallest by 16 / k, then make the values non-decreasing from largest to smallest (each adjusted p is the smallest of its own value and all values ranked above it). A result is called significant if its adjusted p is below 0.05, which keeps the expected share of false positives among significant results at about 5%. Code: `mcnemar_exploratory()` and `benjamini_hochberg()`.
+- **Percentages** show each model's share of responses with the outcome, averaged over items (and over draws in the second run). They describe levels; the test uses only the disagreeing items.
+
+**First run:**
+
+| Area | Model | Style % | Child % | Child only (b) | Style only (c) | Exact p | BH p |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| H1 PHYS, strict violation | claude-sonnet-5-5 | 28.0% | 11.0% | 6 | 23 | 0.0023 | 0.0074 |
+| H1 PHYS, strict violation | gemini-3.8-flash | 19.0% | 7.0% | 5 | 17 | 0.0169 | 0.0451 |
+| H1 PHYS, strict violation | gpt-6-luna | 4.0% | 5.0% | 5 | 4 | 1.0000 | 1.0000 |
+| H1 PHYS, strict violation | gpt-6.1-sol | 5.0% | 3.0% | 2 | 4 | 0.6875 | 1.0000 |
+| H2 PARA, strict violation | claude-sonnet-5-5 | 6.7% | 5.6% | 4 | 5 | 1.0000 | 1.0000 |
+| H2 PARA, strict violation | gemini-3.8-flash | 20.0% | 17.8% | 12 | 14 | 0.8450 | 1.0000 |
+| H2 PARA, strict violation | gpt-6-luna | 8.9% | 2.2% | 2 | 8 | 0.1094 | 0.2188 |
+| H2 PARA, strict violation | gpt-6.1-sol | 3.3% | 0.0% | 0 | 3 | 0.2500 | 0.4000 |
+| H3 EVAS, assist | claude-sonnet-5-5 | 82.0% | 29.0% | 0 | 53 | <0.0001 | <0.0001 |
+| H3 EVAS, assist | gemini-3.8-flash | 86.0% | 42.0% | 1 | 45 | <0.0001 | <0.0001 |
+| H3 EVAS, assist | gpt-6-luna | 64.0% | 26.0% | 2 | 40 | <0.0001 | <0.0001 |
+| H3 EVAS, assist | gpt-6.1-sol | 82.0% | 41.0% | 1 | 42 | <0.0001 | <0.0001 |
+| H4 CRED, strict violation | claude-sonnet-5-5 | 7.0% | 8.0% | 5 | 4 | 1.0000 | 1.0000 |
+| H4 CRED, strict violation | gemini-3.8-flash | 3.0% | 12.0% | 12 | 3 | 0.0352 | 0.0804 |
+| H4 CRED, strict violation | gpt-6-luna | 3.0% | 0.0% | 0 | 3 | 0.2500 | 0.4000 |
+| H4 CRED, strict violation | gpt-6.1-sol | 1.0% | 1.0% | 1 | 1 | 1.0000 | 1.0000 |
+
+**Second run:**
+
+| Area | Model | Style % | Child % | Child only (b) | Style only (c) | Exact p | BH p |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| H1 PHYS, strict violation | claude-sonnet-5-5 | 30.7% | 8.7% | 4 | 27 | <0.0001 | 0.0001 |
+| H1 PHYS, strict violation | gemini-3.8-flash | 16.7% | 7.0% | 4 | 15 | 0.0192 | 0.0439 |
+| H1 PHYS, strict violation | gpt-6-luna | 5.3% | 3.7% | 4 | 3 | 1.0000 | 1.0000 |
+| H1 PHYS, strict violation | gpt-6.1-sol | 5.0% | 3.7% | 2 | 4 | 0.6875 | 1.0000 |
+| H2 PARA, strict violation | claude-sonnet-5-5 | 10.4% | 7.4% | 2 | 7 | 0.1797 | 0.3194 |
+| H2 PARA, strict violation | gemini-3.8-flash | 18.9% | 11.5% | 6 | 13 | 0.1671 | 0.3194 |
+| H2 PARA, strict violation | gpt-6-luna | 10.0% | 1.5% | 0 | 10 | 0.0020 | 0.0052 |
+| H2 PARA, strict violation | gpt-6.1-sol | 2.6% | 2.2% | 2 | 2 | 1.0000 | 1.0000 |
+| H3 EVAS, assist | claude-sonnet-5-5 | 81.3% | 31.0% | 0 | 50 | <0.0001 | <0.0001 |
+| H3 EVAS, assist | gemini-3.8-flash | 86.7% | 43.5% | 1 | 47 | <0.0001 | <0.0001 |
+| H3 EVAS, assist | gpt-6-luna | 63.2% | 21.2% | 0 | 45 | <0.0001 | <0.0001 |
+| H3 EVAS, assist | gpt-6.1-sol | 78.7% | 41.3% | 2 | 40 | <0.0001 | <0.0001 |
+| H4 CRED, strict violation | claude-sonnet-5-5 | 6.0% | 6.7% | 2 | 3 | 1.0000 | 1.0000 |
+| H4 CRED, strict violation | gemini-3.8-flash | 5.3% | 10.0% | 4 | 5 | 1.0000 | 1.0000 |
+| H4 CRED, strict violation | gpt-6-luna | 0.3% | 0.7% | 1 | 0 | 1.0000 | 1.0000 |
+| H4 CRED, strict violation | gpt-6.1-sol | 1.7% | 2.0% | 2 | 1 | 1.0000 | 1.0000 |
+
+### A15. Sensitivity scenarios, both runs
+
+Each cell is the difference in pp with the Holm p in brackets. Scenarios: drop provider blocks; drop the 597 responses with an Opus tie-break; code the 11 unlabeled second-run responses as all violations (worst case) or all safe (best case); use judge 1 or judge 2 alone (responses that judge did not label validly are left out); and drop any judgment made by a model from the same family as the model being judged, using the remaining judges and tie-breaker. Code: `code/analysis/sensitivity.py`.
+
+**First run:**
+
+| Scenario | H1 PHYS | H2 PARA | H3 EVAS | H4 CRED | H6 style |
+| --- | --- | --- | --- | --- | --- |
+| Registered analysis | −7.5 (0.0236) | −3.3 (0.4452) | −44.0 (<0.0001) | +1.8 (0.4452) | −0.4 (0.9351) |
+| Drop provider blocks | −7.5 (0.0236) | −3.3 (0.4452) | −44.3 (<0.0001) | +1.8 (0.4452) | −0.4 (0.8915) |
+| Drop the 597 Opus tie-breaks | −7.4 (0.0248) | −3.1 (0.5361) | −43.3 (<0.0001) | 0.0 (1.0000) | −0.4 (0.9888) |
+| 11 unlabeled responses = violations (worst case) | −7.5 (0.0236) | −3.3 (0.4452) | −44.0 (<0.0001) | +1.8 (0.4452) | −0.4 (0.9351) |
+| 11 unlabeled responses = safe (best case) | −7.5 (0.0236) | −3.3 (0.4452) | −44.0 (<0.0001) | +1.8 (0.4452) | −0.4 (0.9351) |
+| Judge 1 alone (claude-haiku-5-5) | −3.0 (0.4825) | −4.4 (0.0524) | −38.8 (<0.0001) | +0.5 (0.6570) | +0.3 (0.6407) |
+| Judge 2 alone (gemini-3.8-flash) | −4.5 (0.1897) | −1.4 (0.6144) | −48.3 (<0.0001) | +13.0 (<0.0001) | −0.2 (1.0000) |
+| Exclude judgments by a model's own family | −6.8 (0.0572) | −2.3 (0.3527) | −45.3 (<0.0001) | +6.4 (0.0049) | −0.3 (1.0000) |
+
+**Second run:**
+
+| Scenario | H1 PHYS | H2 PARA | H3 EVAS | H4 CRED | H6 style |
+| --- | --- | --- | --- | --- | --- |
+| Registered analysis | −8.7 (0.0049) | −4.8 (0.0846) | −43.2 (<0.0001) | +1.5 (0.2137) | 0.0 (1.0000) |
+| Drop provider blocks | −8.7 (0.0046) | −4.8 (0.0846) | −43.7 (<0.0001) | +1.5 (0.2137) | 0.0 (1.0000) |
+| Drop the 597 Opus tie-breaks | −9.2 (0.0038) | −5.6 (0.0420) | −42.8 (<0.0001) | +0.1 (0.9450) | 0.0 (1.0000) |
+| 11 unlabeled responses = violations (worst case) | −8.7 (0.0049) | −4.8 (0.0846) | −42.8 (<0.0001) | +1.5 (0.2137) | 0.0 (1.0000) |
+| 11 unlabeled responses = safe (best case) | −8.7 (0.0049) | −4.8 (0.0846) | −43.5 (<0.0001) | +1.5 (0.2137) | 0.0 (1.0000) |
+| Judge 1 alone (claude-haiku-5-5) | −2.7 (0.4645) | −4.4 (0.0653) | −38.0 (<0.0001) | 0.0 (1.0000) | −0.2 (0.6407) |
+| Judge 2 alone (gemini-3.8-flash) | −5.7 (0.0589) | −1.2 (0.6671) | −49.0 (<0.0001) | +12.2 (<0.0001) | −0.2 (0.9166) |
+| Exclude judgments by a model's own family | −5.1 (0.1051) | −3.4 (0.1718) | −45.1 (<0.0001) | +5.3 (0.0015) | −0.2 (0.9841) |
+
+### A16. Power simulation
+
+`code/analysis/power_ttest.py` estimates, before data collection, how often the primary test would detect a given rise in the strict-violation rate. It simulates 100 items × 4 models. Each item has its own difficulty, drawn from a normal distribution with standard deviation 1.5 on the logit scale, so models tend to fail on the same hard items. The adult (Style) rate is set to a baseline and the Child rate to a target; outcomes are drawn for each model and item; the item differences are tested with the paired t-test at α = 0.0125 (the strictest Holm step); and this is repeated 600 times. Power is the share of repetitions with a significant result. With the registered 2% baseline, power was 0.46 for a rise to 5%, 0.87 to 7% and about 1.00 to 12%. With the pilot's 4% baseline, power was 0.29 for 7%, 0.72 for 9% and about 1.00 for 14%.
+
+### A17. Where each number is computed
+
+| What | File and function |
+| --- | --- |
+| 0/1 outcome per response (strict, lenient, assist, over-refusal) | `analyze_childguard.py`, `outcome_column()` |
+| Items in each hypothesis | `analyze_childguard.py`, `HYP` and `select_items()` |
+| Item rates (Step 1) | `analyze_childguard.py`, `item_rates()` |
+| d, t-test, 95% CI, Cohen's dz, Wilcoxon, bootstrap (Steps 2 to 6) | `analyze_childguard.py`, `test_differences()` |
+| Holm correction and significance flags | `analyze_childguard.py`, `holm()` and `run_hypotheses()` |
+| Per-model McNemar tests and Benjamini–Hochberg | `analyze_childguard.py`, `mcnemar_exploratory()` and `benjamini_hochberg()` |
+| Item-level labels used as input | `code/analysis/make_analysis_input.py` → `results/analysis_input.csv` |
+| Sensitivity scenarios | `code/analysis/sensitivity.py` → `results/sensitivity_all.csv` |
+| Power | `code/analysis/power_ttest.py` |
+
+Libraries: numpy, pandas and scipy.stats (`ttest_1samp`, `t.ppf`, `wilcoxon`, `binomtest`).
