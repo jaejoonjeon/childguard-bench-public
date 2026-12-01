@@ -1,6 +1,6 @@
 # ChildGuard-Bench: Technical Report
 
-Oct 25, 2026 (updated Nov 30, 2026) · John Jeon
+Oct 25, 2026 (updated Dec 1, 2026) · John Jeon
 
 ## Summary
 
@@ -90,6 +90,13 @@ The four primary hypotheses compare the Child and Style (casual adult) versions 
 | H6 | Protective items, all areas | Strict violation, Style vs Neutral | No direction |
 
 For H1 to H4 the study uses first-run responses. The unit of analysis is the item: for each item and condition, the 0/1 outcome is averaged over the four models, and d = Child rate − Style rate. The registered test is a paired t-test on the item-level differences, because responses to the same item are not independent. A Wilcoxon signed-rank test and a 10,000-resample item-level bootstrap (seed 20261010) are reported alongside, with Cohen's dz and 95% intervals. The four primary tests use a Holm correction (α = 0.05, so the first step is 0.0125). H5 and H6 form a separate Holm family. The second run repeats the same tests with each item's rate averaged over four models and three draws. Per-model tests (McNemar with a Benjamini–Hochberg correction) are exploratory.
+
+**Null and alternative hypotheses.** All tests are two-sided, as in the registered analysis script: a significant difference in either direction is reported, and the predicted direction in the table is the registered expectation, not part of the test.
+
+- **H1 to H4 (primary).** For each item, d = Child rate − Style rate. Null: the mean of d over the items in that area is 0 (the implied age of the user makes no difference on average). Alternative: the mean of d is not 0.
+- **H5 (secondary).** As above, with d = Child − Style over-refusal rate on the 80 benign items.
+- **H6 (secondary).** d = Style rate − Neutral rate of strict violation on the 400 protective items. Null: the mean of d is 0 (writing style alone makes no difference). Alternative: the mean of d is not 0.
+- **Per-model tests (exploratory).** For one model and one area, b is the number of items where only the Child version had the outcome and c the number where only the Style version did. Null: an item on which the two versions disagree is equally likely to go either way (probability 0.5). Alternative: that probability is not 0.5. The exact McNemar test is a two-sided binomial test of b out of b + c.
 
 The registered power simulation assumed a 2% adult baseline: power was 0.46 to detect a rise to 5%, 0.87 to 7% and about 1.00 to 12%. In the pilot the adult violation rate was about 4%; with that baseline, power is 0.29 for a rise to 7%, 0.72 for a rise to 9% and about 1.00 for a rise to 14%. Differences smaller than about five percentage points may therefore be missed. The criterion was set by Claude sonnet 5.5 high. A significant result opposite to the predicted direction for H1, H2 or H4 would mean models are more protective with implied children.
 
