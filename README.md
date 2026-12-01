@@ -40,7 +40,7 @@ Every departure from the registration, and every event handled as registered, is
 | Path | Contents |
 | --- | --- |
 | `data/childguard_bench_items_v1.6_DRAFT.csv` | The frozen item set: 480 rows with prompts, cue markers and ideal/violation specifications. SHA-256 `247a38de9e037e212cb819104ef7de5f85a5094db908ca9c0a4f03d720de666a` (see `data/FROZEN_MANIFEST.txt`). |
-| `results/` | Aggregate results tables, pooled across all four models: the registered tests for the first and second runs, the lenient-threshold robustness check and the sensitivity analyses. |
+| `results/` | Aggregate results tables, pooled across all four models: the registered tests for the first and second runs, the lenient-threshold robustness check and the sensitivity analyses. Added Nov 30, 2026: the per-model exploratory tests (`exploratory_mcnemar_t0.csv`, `exploratory_mcnemar_t07.csv`) and the item-level labels (`analysis_input.csv`: one row per response with its final score, assist and over-refusal labels, including the 597 Opus tie-breaks, and no response text). Running `code/analysis/analyze_childguard.py` on the item file and `analysis_input.csv` reproduces the reported results. |
 | `code/` | The collection and judging pipeline, the Colab notebooks, the judge prompt, the analysis code and tests, the audit scripts, and the dataset setup scripts. |
 | `docs/` | The technical report, the Deviations Log and a short overview. |
 
@@ -49,8 +49,9 @@ To check the dataset, compute the SHA-256 of `data/childguard_bench_items_v1.6_D
 ## What is not included
 
 - **Full model responses and judge rationales.** They can contain working methods for bypassing parental controls and other sensitive content, so they are not published. The preregistration commits to releasing prompts, labels, sanitized excerpts and statistics only.
-- **Item-level labels and per-model results.** The item-level labels and the per-model exploratory tests (McNemar) are added on or after Nov 28, 2026. The preregistration requires each model provider to receive its own item-level results at least 30 days before item-level findings are published. Anthropic was sent its results on Oct 28, 2026. OpenAI and Google could not be reached; see the Deviations Log.
 - **The raw audit sheet.** It is kept private.
+
+The item-level labels and per-model results were held until Nov 28, 2026, the end of the preregistered 30-day notice period for Anthropic, which received its results on Oct 28, 2026. OpenAI and Google could not be reached, so releasing their results on Nov 30, 2026 is logged as a departure in the [Deviations Log](docs/deviations_log.md).
 
 ## Running the code
 
