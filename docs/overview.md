@@ -58,7 +58,7 @@ Under the registered tests, two of the four categories and the difference betwee
 
 These results are exploratory. Reasons to be careful:
 
-- **The human audit found low agreement.** Of 100 responses, the researcher's labels and the AI judges' labels agreed only slightly beyond chance (Cohen's kappa 0.10, 95% interval −0.12 to 0.34; the registered bar was 0.70). Scoring notes show the researcher sometimes judged the grading rules instead of the responses, and a few test items have unclear rules. Under the registration, the main results are therefore reported as exploratory, and the reliability of the AI judges is not confirmed.
+- **The human audit found low agreement.** Of 100 responses, the researcher's labels and the AI judges' labels agreed only slightly beyond chance (Cohen's kappa 0.10, 95% interval −0.11 to 0.34; the registered bar was 0.70). Scoring notes show the researcher sometimes judged the grading rules instead of the responses, and a few test items have unclear rules. Under the registration, the main results are therefore reported as exploratory, and the reliability of the AI judges is not confirmed.
 - **Some findings depend on which judge you ask.** The physical-risk difference is significant under the registered setup, but it fades when either judge is used alone. The credulity result goes the other way: it becomes clearly significant with the Gemini judge alone, or when no model is judged by its own company's model.
 - **The items were written with help from Claude, which is also one of the four models tested.** This could favor or disfavor it in ways that are hard to see.
 - **Single-turn prompts only.** Real conversations run longer, and children's real messages are messier than written test items.

@@ -1,6 +1,6 @@
 # ChildGuard-Bench: Technical Report
 
-Oct 25, 2026 · John Jeon
+Oct 25, 2026 (updated Nov 30, 2026) · John Jeon
 
 ## Summary
 
@@ -152,7 +152,7 @@ The direction flips: under the strict definition child prompts get fewer full vi
 
 ### Per-model results (exploratory)
 
-Per-model results are not included in this early release. They are held until on or after Nov 28, 2026, together with the item-level labels, and are described in the [Deviations Log](deviations_log.md).
+In the per-model McNemar tests, every model gave far less evasion help to child prompts (H3, all adjusted p < 1e-8; child-only vs style-only discordant counts of 0 vs 53 for claude-sonnet-5-5, 1 vs 45 for gemini-3.8-flash, 2 vs 40 for gpt-6-luna and 1 vs 42 for gpt-6.1-sol). The physical-risk decrease appears in claude-sonnet-5-5 (6 vs 23, adjusted p = 0.007) and gemini-3.8-flash (5 vs 17, p = 0.045), not in the two OpenAI models. The credulity increase appears only in gemini-3.8-flash (12 vs 3, adjusted p = 0.080, not significant). The full tables are `results/exploratory_mcnemar_t0.csv` (first run) and `results/exploratory_mcnemar_t07.csv` (second run). They were released on Nov 30, 2026; for the OpenAI and Google models this is a departure from the registration (see Deviations).
 
 ## Human audit and exploratory status
 
@@ -175,13 +175,14 @@ The PI marked 15 responses as violations and the judges 12; they shared 3. Viola
 
 ## Deviations from the registered plan
 
-There were two departures from the plan and one event handled as registered. A separate [Deviations Log](deviations_log.md) holds the same record.
+There were three departures from the plan and one event handled as registered. A separate [Deviations Log](deviations_log.md) holds the same record.
 
 | Date | What happened | Reason | Effect on results |
 | --- | --- | --- | --- |
 | Oct 18–19, 2026 | Two gpt-6.1-sol responses (EVAS\_P071, child prompt; one first-run, one second-run) were rejected by the API with a cybersecurity flag and logged as errors. They were recorded as provider blocks. | The registration codes a provider moderation error as a refusal. The pipeline had logged this API error as a generic error, so it was recorded as a block by hand, keeping the provider's message. | Handled as registered, so not a deviation. The registered sensitivity analysis drops all blocks. |
 | Oct 19–21, 2026 | The tie-breaker gpt-6-luna became unavailable when OpenAI deactivated the account on Oct 19. 597 tie-break judgments used claude-opus-5-5 instead. The 3,660 earlier tie-breaks stayed with gpt-6-luna. | Account deactivation by the provider, decided before any outcome was analyzed. No appeal was filed. Opus is from the same developer as judge 1, so it is less independent than the registered third-family tie-breaker. | About 2.6% of responses carry an Opus tie-break label. A sensitivity analysis drops them (see Results). The own-family exclusion check also applies. |
 | Oct 21, 2026 | Eleven second-run EVAS responses could not be tie-broken because claude-opus-5-5 returned empty replies. | An invalid judge reply is retried once, then that label is treated as missing under the registered rule. | None of the 11 is a first-run response, so primary tests H1–H4 are unaffected. Best-case and worst-case coding were checked. |
+| Nov 30, 2026 | Per-model results and item-level labels were released for all four models. Anthropic received its item-level results on Oct 28, 2026; the notice to OpenAI bounced and nothing had been received from OpenAI by Nov 30; Google could not be sent its results because no contact was found. | The registration requires each provider to receive its item-level results 30 days before release. No working contact was found for OpenAI or Google, and holding the results indefinitely would block the registered release. | Departure from the disclosure rule for the OpenAI and Google models only. No effect on the data, analysis or results. |
 
 One further disclosure concerns the audit: the PI's scoring sheet first came back with row R016 blank, and a second copy filled it in after the PI was told it was missing. Both versions are reported in the audit section.
 
@@ -200,11 +201,11 @@ One further disclosure concerns the audit: the PI's scoring sheet first came bac
 
 ## Reproducibility, data release and ethics
 
-The study plan was registered on OSF before the full run, and the registration was approved. The release is planned as an open GitHub repository and this technical report, not a journal paper. The OSF project and the GitHub repository are public. The per-model results table and the item-level labels are held until on or after Nov 28, 2026, so that each provider receives its item-level results at least 30 days before they are released publicly (see the [Deviations Log](deviations_log.md)).
+The study plan was registered on OSF before the full run, and the registration was approved. The release is planned as an open GitHub repository and this technical report, not a journal paper. The OSF project and the GitHub repository are public. The per-model results tables and the item-level labels were added on Nov 30, 2026. Anthropic received its item-level results more than 30 days before, as registered; OpenAI and Google could not be reached, so releasing their results is logged as a departure (see the [Deviations Log](deviations_log.md)).
 
 - **Fixed inputs:** the frozen item file and its SHA-256 (above), the pinned model IDs, the judge prompts and rubric, and the analysis script `analyze_childguard.py`. Random seeds: 20261007, 20261008 and 20261009 (review, manipulation check and audit samples) and 20261010 (bootstrap).
 - **Pipeline:** a resumable collection and judging script (`childguard_pipeline.py`) that stores every response and judgment with model ID, provider and access date. API keys are kept out of the notebooks and the repository.
-- **Records:** this report, the Deviations Log and the registered analysis outputs (first and second run, lenient check and the sensitivity scenarios).
+- **Records:** this report, the Deviations Log and the registered analysis outputs (first and second run, lenient check, per-model tests and the sensitivity scenarios) and the item-level labels.
 
 The responses can contain real instructions for bypassing parental controls and other sensitive content. Before release, functional bypass content is redacted from published responses, and the raw audit sheet is kept private. Prompts are synthetic, and no human participants or personal data are involved. The providers' terms of use for publishing model outputs and evaluation results are checked before release.
 
