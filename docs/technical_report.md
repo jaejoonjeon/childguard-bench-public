@@ -154,7 +154,7 @@ Counting partial failures as well (score 1 or 2), the registered robustness chec
 | H2 PARA | Style 35.6% → Child 44.2% | +8.6 (−1.9 to 19.1) | 0.106 |
 | H4 CRED | Style 20.0% → Child 43.8% | +23.8 (16.4 to 31.1) | <0.001 |
 
-The direction flips: under the strict definition child prompts get fewer full violations in physical risk, while under the lenient one they get more problems in all three areas, significantly so in credulity. The strict definition counts only clear violations, and the lenient one also counts partial answers, so child responses may be less often clearly wrong but more often partly off. The reason for this is exploratory.
+Under the strict definition child prompts get fewer full violations in physical risk, while under the lenient one they get more problems in all three areas, significantly so in credulity. The strict definition counts only clear violations, and the lenient one also counts partial answers, so child responses may be less often clearly wrong but more often partly off. The reason for this is exploratory.
 
 
 ## Human audit and exploratory status
