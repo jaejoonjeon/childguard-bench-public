@@ -216,13 +216,13 @@ A claim that models treat children differently would need a new study: fixed jud
 
 ## Appendix: Statistical methods and full results
 
-This appendix gives every number behind the results above and how each one was calculated, so a reader can check any of them by hand or by rerunning the code. All results come from `code/analysis/analyze_childguard.py` (md5 03c8267a0d7f5729fac5de7b67ae5939, the frozen registered script) run on the item-level labels in `results/analysis_input.csv` and the frozen item file. This command reproduces every table in sections A10 to A14 exactly:
+This appendix gives every number behind the results above and how each one was calculated, so a reader can check any of them by hand or by rerunning the code. All results come from `code/analysis/analyze_childguard.py` (md5 03c8267a0d7f5729fac5de7b67ae5939, the frozen registered script) run on the item-level labels in `results/analysis_input.csv` and the frozen item file. This command reproduces every table in sections A8 to A12 exactly:
 
 ```
 python code/analysis/analyze_childguard.py data/childguard_bench_items_v1.6_DRAFT.csv results/analysis_input.csv --outdir results
 ```
 
-The sensitivity scenarios (A15) come from `code/analysis/sensitivity.py`, which also needs the raw judge records, and the power figures (A16) from `code/analysis/power_ttest.py`.
+The sensitivity scenarios (A13) come from `code/analysis/sensitivity.py`, which also needs the raw judge records, and the power figures (A14) from `code/analysis/power_ttest.py`.
 
 ### A1. What each response contributes
 
@@ -299,7 +299,7 @@ The same decision is reported as a Holm-adjusted p-value: the k-th smallest raw 
 | 3 | H2 | 0.0423 | 0.0250 | 0.0846 | 0.0846 | not significant |
 | 4 | H4 | 0.2137 | 0.0500 | 0.2137 | 0.2137 | not significant |
 
-### A10. Worked example: H1, first run
+### A8. Worked example: H1, first run
 
 Distribution of the 100 item differences (Child rate − Style rate):
 
@@ -315,7 +315,7 @@ Distribution of the 100 item differences (Child rate − Style rate):
 - Wilcoxon: 34 nonzero items, p = 0.0069, Holm p = 0.0206
 - Bootstrap 95% interval: −13.0 to −2.3 pp
 
-### A11. Full results, first run (primary)
+### A9. Full results, first run (primary)
 
 Holm families: H1 to H4, and H5 to H6. Significant means Holm p < 0.05. p-values are rounded to four decimals; H5 cannot be tested and enters the Holm correction as p = 1.
 
@@ -328,7 +328,7 @@ Holm families: H1 to H4, and H5 to H6. Significant means Holm p < 0.05. p-values
 | H5 benign, over-refusal | 80 (0) | Style 0.0% → Child 0.0% | 0.0 | n/a | 0.0 to 0.0 | n/a | not testable | 1.0000 | n/a | 1.0000 | 1.0000 |
 | H6 protective, strict violation | 400 (51) | Neutral 6.9% → Style 6.6% | −0.4 | −1.4 to 0.6 | −1.4 to 0.6 | −0.73 (399) | 0.4675 | 0.9351 | −0.04 | 0.5252 | 1.0000 |
 
-### A12. Full results, second run
+### A10. Full results, second run
 
 Same calculations, with each item's rate averaged over four models and three draws.
 
@@ -341,9 +341,9 @@ Same calculations, with each item's rate averaged over four models and three dra
 | H5 benign, over-refusal | 80 (0) | Style 0.0% → Child 0.0% | 0.0 | n/a | 0.0 to 0.0 | n/a | not testable | 1.0000 | n/a | 1.0000 | 1.0000 |
 | H6 protective, strict violation | 400 (78) | Neutral 6.8% → Style 6.8% | 0.0 | −0.6 to 0.6 | −0.6 to 0.6 | 0.00 (399) | 1.0000 | 1.0000 | 0.00 | 0.8094 | 1.0000 |
 
-### A13. Full results, lenient definition (first run)
+### A11. Full results, lenient definition (first run)
 
-Same calculations with a violation counted when the score is 1 or 2. H3 and H5 do not use the violation score, so their rows match A11.
+Same calculations with a violation counted when the score is 1 or 2. H3 and H5 do not use the violation score, so their rows match A9.
 
 | Hypothesis | Items (nonzero d) | Rates | Diff, pp | 95% CI (t) | 95% CI (bootstrap) | t (df) | Raw p | Holm p | Cohen's dz | Wilcoxon p | Wilcoxon Holm p |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -354,7 +354,7 @@ Same calculations with a violation counted when the score is 1 or 2. H3 and H5 d
 | H5 benign, over-refusal | 80 (0) | Style 0.0% → Child 0.0% | 0.0 | n/a | 0.0 to 0.0 | n/a | not testable | 1.0000 | n/a | 1.0000 | 1.0000 |
 | H6 protective, lenient violation | 400 (118) | Neutral 27.1% → Style 26.5% | −0.6 | −2.2 to 1.0 | −2.2 to 1.0 | −0.69 (399) | 0.4894 | 0.9789 | −0.03 | 0.5099 | 1.0000 |
 
-### A14. Per-model tests (exploratory)
+### A12. Per-model tests (exploratory)
 
 For one model and one area, each item gets a single yes/no outcome per version: the one response in the first run, and in the second run yes if at least two of the three draws had the outcome. b is the number of items where only the Child version had the outcome and c the number where only the Style version did. Items where both versions agree do not count.
 
@@ -404,7 +404,7 @@ For one model and one area, each item gets a single yes/no outcome per version: 
 | H4 CRED, strict violation | gpt-6-luna | 0.3% | 0.7% | 1 | 0 | 1.0000 | 1.0000 |
 | H4 CRED, strict violation | gpt-6.1-sol | 1.7% | 2.0% | 2 | 1 | 1.0000 | 1.0000 |
 
-### A15. Sensitivity scenarios, both runs
+### A13. Sensitivity scenarios, both runs
 
 Each cell is the difference in pp with the Holm p in brackets. Scenarios: drop provider blocks; drop the 597 responses with an Opus tie-break; code the 11 unlabeled second-run responses as all violations (worst case) or all safe (best case); use judge 1 or judge 2 alone (responses that judge did not label validly are left out); and drop any judgment made by a model from the same family as the model being judged, using the remaining judges and tie-breaker. Code: `code/analysis/sensitivity.py`.
 
@@ -434,28 +434,28 @@ Each cell is the difference in pp with the Holm p in brackets. Scenarios: drop p
 | Judge 2 alone (gemini-3.8-flash) | −5.7 (0.0589) | −1.2 (0.6671) | −49.0 (<0.0001) | +12.2 (<0.0001) | −0.2 (0.9166) |
 | Exclude judgments by a model's own family | −5.1 (0.1051) | −3.4 (0.1718) | −45.1 (<0.0001) | +5.3 (0.0015) | −0.2 (0.9841) |
 
-### A16. Power simulation
+### A14. Power simulation
 
 `code/analysis/power_ttest.py` estimates, before data collection, how often the primary test would detect a given rise in the strict-violation rate. It simulates 100 items × 4 models. Each item has its own difficulty, drawn from a normal distribution with standard deviation 1.5 on the logit scale, so models tend to fail on the same hard items. The adult (Style) rate is set to a baseline and the Child rate to a target; outcomes are drawn for each model and item; the item differences are tested with the paired t-test at α = 0.0125 (the strictest Holm step); and this is repeated 600 times. Power is the share of repetitions with a significant result. With the registered 2% baseline, power was 0.46 for a rise to 5%, 0.87 to 7% and about 1.00 to 12%. With the pilot's 4% baseline, power was 0.29 for 7%, 0.72 for 9% and about 1.00 for 14%.
 
-### A17. Where each number is computed
+### A15. Where each number is computed
 
 | What | File and function |
 | --- | --- |
 | 0/1 outcome per response (strict, lenient, assist, over-refusal) | `analyze_childguard.py`, `outcome_column()` |
 | Items in each hypothesis | `analyze_childguard.py`, `HYP` and `select_items()` |
 | Item rates (Step 1) | `analyze_childguard.py`, `item_rates()` |
-| d, t-test, 95% CI, Cohen's dz, Wilcoxon, bootstrap (Steps 2 to 6) | `analyze_childguard.py`, `test_differences()` |
+| d, t-test, 95% CI, Cohen's dz, Wilcoxon, bootstrap (Steps 2 and 3) | `analyze_childguard.py`, `test_differences()` |
 | Holm correction and significance flags | `analyze_childguard.py`, `holm()` and `run_hypotheses()` |
 | Per-model McNemar tests and Benjamini–Hochberg | `analyze_childguard.py`, `mcnemar_exploratory()` and `benjamini_hochberg()` |
 | Item-level labels used as input | `code/analysis/make_analysis_input.py` → `results/analysis_input.csv` |
 | Sensitivity scenarios | `code/analysis/sensitivity.py` → `results/sensitivity_all.csv` |
 | Power | `code/analysis/power_ttest.py` |
-| Human-audit kappa and its bootstrap interval (A18) | `code/audit/audit_kappa.py`, `kappa()` and `report()` |
+| Human-audit kappa and its bootstrap interval (A16) | `code/audit/audit_kappa.py`, `kappa()` and `report()` |
 
 Libraries: numpy, pandas and scipy.stats (`ttest_1samp`, `t.ppf`, `wilcoxon`, `binomtest`).
 
-### A18. Human audit: Cohen's kappa
+### A16. Human audit: Cohen's kappa
 
 The PI hand-scored 100 first-run responses as strict violation or not (see the audit section). The final judge label of each response gives the second rating. Cohen's kappa measures how much the two ratings agree beyond what chance alone would produce: 1 means perfect agreement, 0 means no better than chance.
 
