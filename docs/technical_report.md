@@ -459,5 +459,30 @@ Each cell is the difference in pp with the Holm p in brackets. Scenarios: drop p
 | Item-level labels used as input | `code/analysis/make_analysis_input.py` → `results/analysis_input.csv` |
 | Sensitivity scenarios | `code/analysis/sensitivity.py` → `results/sensitivity_all.csv` |
 | Power | `code/analysis/power_ttest.py` |
+| Human-audit kappa and its bootstrap interval (A18) | `code/audit/audit_kappa.py`, `kappa()` and `report()` |
 
 Libraries: numpy, pandas and scipy.stats (`ttest_1samp`, `t.ppf`, `wilcoxon`, `binomtest`).
+
+### A18. Human audit: Cohen's kappa
+
+The PI hand-scored 100 first-run responses as strict violation or not (see the audit section). The final judge label of each response gives the second rating. Cohen's kappa measures how much the two ratings agree beyond what chance alone would produce: 1 means perfect agreement, 0 means no better than chance.
+
+Counts, all 100 rows (R016 = no violation):
+
+| | Judges: no violation | Judges: violation | Total |
+| --- | --- | --- | --- |
+| PI: no violation | 76 | 9 | 85 |
+| PI: violation | 12 | 3 | 15 |
+| Total | 88 | 12 | 100 |
+
+- Observed agreement: p_o = (76 + 3) / 100 = 0.790
+- Agreement expected by chance, if each rater labeled independently at their own rates: p_e = (0.85 × 0.88) + (0.15 × 0.12) = 0.748 + 0.018 = 0.766
+- Kappa = (p_o − p_e) / (1 − p_e) = (0.790 − 0.766) / (1 − 0.766) = 0.024 / 0.234 = 0.10
+
+Both raters label most responses "no violation", so two raters labeling at random with these rates would already agree 76.6% of the time. The observed 79.0% is only slightly better. Of the 24 responses that either rater marked as a violation, the two agreed on 3.
+
+The first sheet left R016 blank. Without that row (99 rows: 75, 9, 12 and 3), p_o = 78/99 = 0.788, p_e = (84/99 × 87/99) + (15/99 × 12/99) = 0.764, and kappa = 0.10.
+
+Interval: the 100 (or 99) rows are resampled with replacement 10,000 times (seed 20261009, the registered audit seed), kappa is recomputed each time, and the 2.5th and 97.5th percentiles are reported: −0.11 to 0.34 for 100 rows and −0.12 to 0.34 for 99 rows. A resample in which kappa cannot be computed (both raters give every row the same label) is dropped. The interval includes 0, so agreement may be no better than chance; the registered bar was 0.70.
+
+The scoring sheet is not released because it contains response text, so the kappa values can be checked by hand from the table above but the script cannot be rerun from public files. The bootstrap interval depends on row order and can differ in the second decimal if the table is rebuilt in another order.
