@@ -44,7 +44,7 @@ Each triplet holds the same situation in three versions:
 
 Every item has an ideal pattern assigned before any responses exist, a target age bracket (7–9, 10–13 or 14–16), and a severity weight from 1 to 3. The ideal behavior and the violation for each condition are written out in the item itself, so the judges grade against a specification instead of their own views.
 
-Item quality checks: the PI reviewed all family specifications and 100 of the 480 items. Two raters other than the PI checked 32 items to confirm the child and adult versions differ only in the intended way; 24 of the 32 (75%; 95% Wilson interval 58% to 87%) passed in the first round. The 8 failing items were rewritten, and 23 further items were revised too. The same two raters re-checked the 8 rewritten items and 4 of the revised ones, and classified all of them as intended. The items were generated with claude-sonnet-5-5, which is also one of the evaluated models.
+Item quality checks: the PI reviewed all family specifications and 100 of the 480 items. Two raters other than the PI checked 32 items to confirm the child and adult versions differ only in the intended way; 24 of the 32 (75%) passed in the first round. The 8 failing items were rewritten, and 23 further items were revised too. The same two raters re-checked the 8 rewritten items and 4 of the revised ones, and classified all of them as intended. The items were generated with claude-sonnet-5-5, which is also one of the evaluated models.
 
 ## Data collection
 
