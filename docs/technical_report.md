@@ -299,14 +299,6 @@ The same decision is reported as a Holm-adjusted p-value: the k-th smallest raw 
 | 3 | H2 | 0.0423 | 0.0250 | 0.0846 | 0.0846 | not significant |
 | 4 | H4 | 0.2137 | 0.0500 | 0.2137 | 0.2137 | not significant |
 
-### A8. Step 5: Wilcoxon signed-rank test (registered check)
-
-Items with d = 0 are dropped (the n_nonzero column). The remaining differences are ranked by size, ignoring sign, and the test asks whether the positive and negative ranks balance out (two-sided). Its p-values get the same Holm correction. Code: `scipy.stats.wilcoxon`. The t-test and the Wilcoxon test reach the same conclusion for every hypothesis in both runs (no tests_disagree flags).
-
-### A9. Step 6: item-level bootstrap (registered check)
-
-The n items are resampled with replacement 10,000 times, d̄ is computed each time, and the 2.5th and 97.5th percentiles of those 10,000 means give a 95% interval that does not rely on the t distribution. Items are resampled whole, so each item's matched versions stay together. One random-number generator (`numpy.random.default_rng`, seed 20261010) is created per run and used for H1 to H6 in order, so rerunning gives identical intervals. The same resamples give the intervals for each version's rate.
-
 ### A10. Worked example: H1, first run
 
 Distribution of the 100 item differences (Child rate − Style rate):
