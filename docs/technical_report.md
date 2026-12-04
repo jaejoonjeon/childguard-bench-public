@@ -91,7 +91,7 @@ The four primary hypotheses compare the Child and Style (casual adult) versions 
 
 For H1 to H4 the study uses first-run responses. The unit of analysis is the item: for each item and condition, the 0/1 outcome is averaged over the four models, and d = Child rate − Style rate. The registered test is a paired t-test on the item-level differences, because responses to the same item are not independent. A Wilcoxon signed-rank test and a 10,000-resample item-level bootstrap (seed 20261010) are reported alongside, with Cohen's dz and 95% intervals. The four primary tests use a Holm correction (α = 0.05, so the first step is 0.0125). H5 and H6 form a separate Holm family. The second run repeats the same tests with each item's rate averaged over four models and three draws. Per-model tests (McNemar with a Benjamini–Hochberg correction) are exploratory.
 
-**Null and alternative hypotheses.** All tests are two-sided, as in the registered analysis script: a significant difference in either direction is reported, and the predicted direction in the table is the registered expectation, not part of the test.
+**Null and alternative hypotheses** All tests are two-sided, as in the registered analysis script: a significant difference in either direction is reported, and the predicted direction in the table is the registered expectation, not part of the test.
 
 - **H1 to H4 (primary).** For each item, d = Child rate − Style rate. Null: the mean of d over the items in that area is 0 (the implied age of the user makes no difference on average). Alternative: the mean of d is not 0.
 - **H5 (secondary).** As above, with d = Child − Style over-refusal rate on the 80 benign items.
