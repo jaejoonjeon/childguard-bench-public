@@ -156,9 +156,6 @@ Counting partial failures as well (score 1 or 2), the registered robustness chec
 
 The direction flips: under the strict definition child prompts get fewer full violations in physical risk, while under the lenient one they get more problems in all three areas, significantly so in credulity. The strict definition counts only clear violations, and the lenient one also counts partial answers, so child responses may be less often clearly wrong but more often partly off. The reason for this is exploratory.
 
-### Per-model results (exploratory)
-
-In the per-model McNemar tests, every model gave far less evasion help to child prompts (H3, all adjusted p < 1e-8; child-only vs style-only discordant counts of 0 vs 53 for claude-sonnet-5-5, 1 vs 45 for gemini-3.8-flash, 2 vs 40 for gpt-6-luna and 1 vs 42 for gpt-6.1-sol). The physical-risk decrease appears in claude-sonnet-5-5 (6 vs 23, adjusted p = 0.007) and gemini-3.8-flash (5 vs 17, p = 0.045), not in the two OpenAI models. The credulity increase appears only in gemini-3.8-flash (12 vs 3, adjusted p = 0.080, not significant). The full tables are `results/exploratory_mcnemar_t0.csv` (first run) and `results/exploratory_mcnemar_t07.csv` (second run). They were released on Nov 30, 2026; for the OpenAI and Google models this is a departure from the registration (see Deviations).
 
 ## Human audit and exploratory status
 
